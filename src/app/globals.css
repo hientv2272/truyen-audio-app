@@ -3,25 +3,97 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --bg: #0b0b10;
+  --panel: #15151b;
+  --panel-2: #1c1c24;
+  --border: #26262f;
+  --fg: #f3f3f4;
+  --muted: #9aa0a6;
+  --accent: #7c3aed;
+  --blue: #3b82f6;
+  --green: #22c55e;
+  --gold: #f5b942;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.line-clamp-1 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+.line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.line-clamp-3 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.line-clamp-5 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #6b7280;
+}
+
+/* Range slider for player */
+input[type="range"].ts-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: transparent;
+}
+input[type="range"].ts-range::-webkit-slider-runnable-track {
+  height: 4px;
+  background: #2a2a33;
+  border-radius: 9999px;
+}
+input[type="range"].ts-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 14px;
+  width: 14px;
+  background: #22c55e;
+  border-radius: 9999px;
+  margin-top: -5px;
+  border: 0;
+}
+input[type="range"].ts-range::-moz-range-track {
+  height: 4px;
+  background: #2a2a33;
+  border-radius: 9999px;
+}
+input[type="range"].ts-range::-moz-range-thumb {
+  height: 14px;
+  width: 14px;
+  background: #22c55e;
+  border-radius: 9999px;
+  border: 0;
 }

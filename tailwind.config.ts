@@ -9,8 +9,20 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        bg: "var(--bg)",
+        panel: "var(--panel)",
+        panel2: "var(--panel-2)",
+        border: "var(--border)",
+        fg: "var(--fg)",
+        muted: "var(--muted)",
+        accent: "var(--accent)",
+        brand: "var(--accent)",
+        brandBlue: "var(--blue)",
+        brandGreen: "var(--green)",
+        brandGold: "var(--gold)",
+      },
+      maxWidth: {
+        app: "480px",
       },
     },
   },
